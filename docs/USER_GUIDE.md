@@ -85,7 +85,6 @@ This installs all required packages listed in `package.json`:
 | `marked` | Markdown-to-HTML conversion |
 | `express-session` | Session management |
 | `dotenv` | Environment variable loading |
-| `slugify` | URL-friendly slug generation |
 
 ### 3. Create the Environment File
 
