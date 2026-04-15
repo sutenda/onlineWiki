@@ -1,0 +1,26 @@
+{
+  "name": "onlinewiki",
+  "version": "1.0.0",
+  "description": "A simple, file-based wiki engine built with Node.js, Express, and Markdown.",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node app.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "wiki",
+    "markdown",
+    "express",
+    "nodejs"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "ejs": "^5.0.2",
+    "express": "^5.2.1",
+    "express-session": "^1.19.0",
+    "marked": "^18.0.0"
+  }
+}

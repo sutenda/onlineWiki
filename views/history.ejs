@@ -1,0 +1,38 @@
+<%- include('partials/header') %>
+
+<div class="history-page">
+  <div class="page-header">
+    <h1>History: <%= page.title %></h1>
+    <a href="/wiki/<%= page.slug %>" class="btn btn-secondary">Back to Page</a>
+  </div>
+
+  <div class="history-current">
+    <h3>Current Version</h3>
+    <p>Last updated: <%= new Date(page.updatedAt).toLocaleString() %></p>
+  </div>
+
+  <% if (page.history && page.history.length > 0) { %>
+    <h3>Previous Versions</h3>
+    <div class="history-list">
+      <% page.history.slice().reverse().forEach((entry, index) => { %>
+        <div class="history-entry">
+          <div class="history-meta">
+            <span class="version">Version <%= page.history.length - index %></span>
+            <span class="date"><%= new Date(entry.updatedAt).toLocaleString() %></span>
+            <span class="history-title">Title: <%= entry.title %></span>
+          </div>
+          <details>
+            <summary>View content</summary>
+            <pre class="history-content"><%= entry.content %></pre>
+          </details>
+        </div>
+      <% }) %>
+    </div>
+  <% } else { %>
+    <div class="empty-state">
+      <p>No previous versions available.</p>
+    </div>
+  <% } %>
+</div>
+
+<%- include('partials/footer') %>

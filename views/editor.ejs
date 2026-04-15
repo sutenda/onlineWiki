@@ -1,0 +1,66 @@
+<%- include('partials/header') %>
+
+<div class="editor-page">
+  <h1><%= mode === 'create' ? 'Create New Page' : `Edit: ${page.title}` %></h1>
+
+  <% if (typeof error !== 'undefined' && error) { %>
+    <div class="alert alert-error"><%= error %></div>
+  <% } %>
+
+  <form action="<%= mode === 'create' ? '/new' : `/wiki/${page.slug}/edit` %>" method="POST" class="editor-form">
+    <div class="form-group">
+      <label for="title">Title</label>
+      <input
+        type="text"
+        id="title"
+        name="title"
+        value="<%= page ? page.title : '' %>"
+        placeholder="Page title"
+        required
+        <%= mode === 'edit' ? 'readonly' : '' %>
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="content">Content (Markdown supported)</label>
+      <div class="editor-toolbar">
+        <button type="button" onclick="insertMarkdown('**', '**')" title="Bold">B</button>
+        <button type="button" onclick="insertMarkdown('*', '*')" title="Italic">I</button>
+        <button type="button" onclick="insertMarkdown('# ', '')" title="Heading">H</button>
+        <button type="button" onclick="insertMarkdown('[', '](url)')" title="Link">Link</button>
+        <button type="button" onclick="insertMarkdown('```\n', '\n```')" title="Code">Code</button>
+        <button type="button" onclick="insertMarkdown('- ', '')" title="List">List</button>
+      </div>
+      <textarea
+        id="content"
+        name="content"
+        rows="20"
+        placeholder="Write your wiki page content here using Markdown..."
+      ><%= page ? page.content : '' %></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="tags">Tags (comma-separated)</label>
+      <input
+        type="text"
+        id="tags"
+        name="tags"
+        value="<%= page && page.tags ? page.tags.join(', ') : '' %>"
+        placeholder="e.g. tutorial, guide, api"
+      />
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">
+        <%= mode === 'create' ? 'Create Page' : 'Save Changes' %>
+      </button>
+      <% if (mode === 'edit') { %>
+        <a href="/wiki/<%= page.slug %>" class="btn btn-secondary">Cancel</a>
+      <% } else { %>
+        <a href="/" class="btn btn-secondary">Cancel</a>
+      <% } %>
+    </div>
+  </form>
+</div>
+
+<%- include('partials/footer') %>

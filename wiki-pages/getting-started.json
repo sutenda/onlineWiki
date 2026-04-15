@@ -1,0 +1,9 @@
+{
+  "slug": "getting-started",
+  "title": "Getting Started",
+  "content": "# Getting Started with onlineWiki\n\nWelcome to **onlineWiki** — a simple, file-based wiki engine.\n\n## Quick Overview\n\nonlineWiki lets you create, edit, and organize knowledge using **Markdown**. All pages are stored as JSON files on disk, so there is no database to configure.\n\n## Features\n\n- Create and edit pages with Markdown\n- Full-text search across all pages\n- Tag-based organization\n- Version history for every page\n- REST API for programmatic access\n\n## Next Steps\n\n1. Create a new page using the **+ New Page** button\n2. Write content using Markdown syntax\n3. Add tags to organize your pages\n4. Use the search bar to find content quickly",
+  "tags": ["guide", "introduction"],
+  "createdAt": "2025-01-01T00:00:00.000Z",
+  "updatedAt": "2025-01-01T00:00:00.000Z",
+  "history": []
+}
